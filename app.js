@@ -23,8 +23,12 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json());
-app.use('/auth', auth);
 
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'Fatec Lanches API está ativa' });
+});
+
+app.use('/auth', auth);
 app.use('/usuarios', usuarioRoutes);
 
 app.use('/api/produtos', produtosRouter);
